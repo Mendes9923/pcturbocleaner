@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC Turbo Cleaner PRO - Otimizador Profissional para Windows</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0f1e 0%, #1a1f2f 100%);
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(18, 25, 40, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 166, 255, 0.2);
+            padding: 15px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #00a6ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-header {
+            background: linear-gradient(135deg, #00a6ff, #0088cc);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-header:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 166, 255, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 150px 0 80px;
+            background: radial-gradient(circle at 70% 50%, rgba(0, 166, 255, 0.1) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            background: rgba(0, 255, 136, 0.1);
+            color: #00ff88;
+            padding: 8px 16px;
+            border-radius: 50px;
+            display: inline-block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+        }
+
+        .hero-title {
+            font-size: 52px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff, #b0b0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-description {
+            font-size: 18px;
+            color: #a0a0c0;
+            margin-bottom: 30px;
+        }
+
+        .hero-price {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .price-old {
+            font-size: 18px;
+            color: #a0a0c0;
+            text-decoration: line-through;
+            margin-right: 15px;
+        }
+
+        .price-current {
+            font-size: 48px;
+            font-weight: bold;
+            color: #00ff88;
+        }
+
+        .price-current small {
+            font-size: 18px;
+            color: #a0a0c0;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #00a6ff;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #a0a0c0;
+        }
+
+        /* Features */
+        .features {
+            padding: 80px 0;
+            background: rgba(10, 15, 30, 0.5);
+        }
+
+        .section-title {
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 50px;
+            background: linear-gradient(135deg, #00a6ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: #00a6ff;
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #00a6ff;
+        }
+
+        .feature-description {
+            color: #a0a0c0;
+        }
+
+        /* How it works */
+        .how-it-works {
+            padding: 80px 0;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #00a6ff, #0088cc);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+
+        .step-title {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .step-description {
+            color: #a0a0c0;
+        }
+
+        /* Before/After */
+        .performance {
+            padding: 80px 0;
+            background: rgba(0, 166, 255, 0.05);
+        }
+
+        .performance-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .performance-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .performance-card.before {
+            border-color: rgba(255, 100, 100, 0.3);
+        }
+
+        .performance-card.after {
+            border-color: rgba(0, 255, 136, 0.3);
+        }
+
+        .performance-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .performance-list {
+            list-style: none;
+        }
+
+        .performance-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .check {
+            color: #00ff88;
+        }
+
+        .xmark {
+            color: #ff4444;
+        }
+
+        /* Pricing */
+        .pricing {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .pricing-card {
+            max-width: 500px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, rgba(0, 166, 255, 0.1), rgba(0, 255, 136, 0.1));
+            padding: 40px;
+            border-radius: 20px;
+            border: 2px solid transparent;
+            border-image: linear-gradient(135deg, #00a6ff, #00ff88);
+            border-image-slice: 1;
+        }
+
+        .pricing-title {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .pricing-price {
+            margin-bottom: 30px;
+        }
+
+        .pricing-price .price {
+            font-size: 64px;
+            font-weight: bold;
+            color: #00ff88;
+        }
+
+        .pricing-price .period {
+            font-size: 18px;
+            color: #a0a0c0;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .pricing-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-pricing {
+            display: inline-block;
+            background: linear-gradient(135deg, #00a6ff, #00ff88);
+            color: white;
+            padding: 18px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .btn-pricing:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(0, 255, 136, 0.3);
+        }
+
+        .guarantee {
+            margin-top: 20px;
+            color: #a0a0c0;
+            font-size: 14px;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 0;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #d0d0ff;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: #00a6ff;
+        }
+
+        .testimonial-rating {
+            color: #ffd700;
+            margin-top: 10px;
+        }
+
+        /* FAQ */
+        .faq {
+            padding: 80px 0;
+        }
+
+        .faq-grid {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .faq-answer {
+            margin-top: 15px;
+            color: #a0a0c0;
+            display: none;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        .faq-item.active .faq-question svg {
+            transform: rotate(180deg);
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(10, 15, 30, 0.95);
+            padding: 40px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-info p {
+            color: #a0a0c0;
+            margin: 5px 0;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-social a {
+            color: white;
+            text-decoration: none;
+            font-size: 20px;
+        }
+
+        /* PIX QR Code Section */
+        .pix-section {
+            padding: 40px 0 80px;
+        }
+
+        .pix-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.03);
+            padding: 40px;
+            border-radius: 30px;
+            border: 2px solid #00ff88;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,255,136,0.1);
+        }
+
+        .pix-title {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #00ff88;
+        }
+
+        .pix-qr {
+            width: 300px;
+            height: 300px;
+            margin: 0 auto 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pix-qr img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .pix-value {
+            font-size: 36px;
+            font-weight: bold;
+            color: #00ff88;
+            margin: 15px 0;
+            background: rgba(0,255,136,0.1);
+            display: inline-block;
+            padding: 10px 30px;
+            border-radius: 50px;
+        }
+
+        .pix-key-container {
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .pix-key-label {
+            color: #a0a0c0;
+            margin-bottom: 10px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .pix-key {
+            font-family: monospace;
+            font-size: 24px;
+            color: #00ff88;
+            word-break: break-all;
+            background: rgba(0,0,0,0.5);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #00ff88;
+            margin-bottom: 15px;
+        }
+
+        .btn-copy {
+            background: linear-gradient(135deg, #00a6ff, #0088cc);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .btn-copy:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 20px rgba(0,166,255,0.3);
+        }
+
+        .pix-instruction {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .pix-instruction p {
+            margin: 10px 0;
+            color: #a0a0c0;
+        }
+
+        .pix-instruction .step-number {
+            display: inline-block;
+            width: 25px;
+            height: 25px;
+            background: #00ff88;
+            color: black;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 25px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            transition: all 0.3s;
+            display: inline-block;
+            margin-top: 20px;
+            width: 100%;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-whatsapp:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 20px rgba(37,211,102,0.3);
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, #00ff88, #00a6ff);
+            color: white;
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            transition: all 0.3s;
+            display: inline-block;
+            margin-top: 20px;
+            width: 100%;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-download:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 20px rgba(0,255,136,0.3);
+        }
+
+        .pix-note {
+            background: rgba(255,255,0,0.1);
+            border: 1px solid #ffaa00;
+            color: #ffaa00;
+            padding: 10px;
+            border-radius: 10px;
+            margin: 20px 0 10px;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-title {
+                font-size: 36px;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .performance-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+
+            .pix-key {
+                font-size: 18px;
+            }
+        }
+
+        /* Animações */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+            z-index: 1000;
+            transition: transform 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* Countdown Timer */
+        .countdown {
+            background: linear-gradient(135deg, #ff6b6b, #ee5253);
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        
+
+        .countdown span {
+            font-weight: bold;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">🚀 PC Turbo Cleaner PRO</div>
+            <button class="btn-header" onclick="scrollToPix()">COMPRAR COM PIX</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div>
+                    <div class="hero-badge">⭐ MAIS DE 10.000 USUÁRIOS</div>
+                    <div class="countdown">
+                        <span>⏰ Oferta por tempo limitado!</span>
+                    </div>
+                    <h1 class="hero-title">Deixe seu PC <br>mais rápido que novo</h1>
+                    <p class="hero-description">Limpe arquivos desnecessários, otimize a memória RAM e acelere o Windows com um clique. Resultados imediatos!</p>
+                    
+                    <div class="hero-price">
+                        <span class="price-old">De R$ 49,90</span>
+                        <span class="price-current">Por R$ 9,99 <small>licença vitalícia</small></span>
+                    </div>
+
+                    <button class="btn-header pulse" onclick="scrollToPix()" style="font-size: 18px; padding: 15px 40px; background: linear-gradient(135deg, #00ff88, #00a6ff);">
+                        💳 COMPRAR COM PIX
+                    </button>
+
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">+15GB</div>
+                            <div class="stat-label">Espaço liberado</div>
+                        </div>
+                        
+                        <div class="stat-item">
+                            <div class="stat-value">40%</div>
+                            <div class="stat-label">Mais velocidade</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">24/7</div>
+                            <div class="stat-label">Suporte</div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500' viewBox='0 0 24 24' fill='%2300a6ff'%3E%3Cpath d='M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z'/%3E%3C/svg%3E" alt="PC Turbo Cleaner Interface" style="width: 100%; filter: drop-shadow(0 10px 20px rgba(0,166,255,0.3));">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIX QR Code Section -->
+    <section class="pix-section" id="pix-section">
+        <div class="container">
+            <div class="pix-card">
+                <div class="pix-title">📱 PAGAMENTO VIA PIX</div>
+                
+                <!-- QR Code funcional com valor já incluso -->
+                <div class="pix-qr">
+                    <img src="https://chart.googleapis.com/chart?chs=300x300&cht=qr&chl=00020126330014br.gov.bcb.pix01110663512891352040000530398654049.995802BR5913Daniel%20Mendes6009Sao%20Paulo62220518daqr729051323736086304A86C&choe=UTF-8" 
+                         alt="QR Code PIX - R$ 9,99"
+                         onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=00020126330014br.gov.bcb.pix01110663512891352040000530398654049.995802BR5913Daniel%20Mendes6009Sao%20Paulo62220518daqr729051323736086304A86C'">
+                </div>
+
+                <div class="pix-value">R$ 9,99</div>
+
+                <div class="pix-note">
+                    ⚡ O QR Code já contém o valor de R$ 9,99! Basta ler e pagar.
+                </div>
+
+                <div class="pix-key-container">
+                    <div class="pix-key-label">Chave PIX (CPF):</div>
+                    <div class="pix-key" id="pixKey">066.351.289-13</div>
+                    <button class="btn-copy" onclick="copyPixKey()">
+                        📋 COPIAR CHAVE PIX
+                    </button>
+                </div>
+             
+
+                <p class="prova">
+                🔥 Mais de 10.247 downloads realizados
+                </p>
+
+                <div class="pix-instruction">
+                    <p><span class="step-number">1</span> Abra o app do seu banco</p>
+                    <p><span class="step-number">2</span> Escolha pagar com PIX</p>
+                    <p><span class="step-number">3</span> Leia o QR Code ou cole a chave</p>
+                    <p><span class="step-number">4</span> Confirme o valor de <strong style="color: #00ff88;">R$ 9,99</strong></p>
+                    <p><span class="step-number">5</span> Envie o comprovante e baixe o programa</p>
+                </div>
+
+                <!-- Botão para enviar comprovante E já baixar o programa -->
+                <a href="https://wa.me/5544988464080?text=Acabei%20de%20pagar%20R%24%209%2C99%20via%20PIX%20para%20o%20PC%20Turbo%20Cleaner.%20Meu%20comprovante%20est%C3%A1%20anexado.%20Quero%20baixar%20o%20programa%20e%20receber%20minha%20licen%C3%A7a." 
+                   target="_blank" 
+                   class="btn-whatsapp">
+                    💬 ENVIAR COMPROVANTE
+                </a>
+
+                <!-- Download direto do programa -->
+                <a href="https://github.com/Mendes9923/pc-turbo-cleaner/releases/download/v1.0/PC_Turbo_Cleaner_PRO.exe" 
+                   class="btn-download"
+                   target="_blank">
+                    ⬇️ BAIXAR PROGRAMA AGORA
+                </a>
+                
+                <p style="color: #00ff88; margin-top: 15px; font-size: 14px;">
+                    🔓 Após o pagamento, use a licença que enviaremos no WhatsApp
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">🔥 Recursos Poderosos</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🧹</div>
+                    <h3 class="feature-title">Limpeza Profunda</h3>
+                    <p class="feature-description">Remove arquivos temporários, cache e lixo acumulado que ocupam espaço desnecessário.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">Modo Turbo Gamer</h3>
+                    <p class="feature-description">Fecha processos pesados e libera recursos para jogos e aplicações pesadas.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h3 class="feature-title">Otimizador de RAM</h3>
+                    <p class="feature-description">Libera memória RAM em tempo real para melhor desempenho do sistema.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3 class="feature-title">Acelera Inicialização</h3>
+                    <p class="feature-description">Otimiza programas que iniciam com o Windows para boot mais rápido.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌡️</div>
+                    <h3 class="feature-title">Monitor de Temperatura</h3>
+                    <p class="feature-description">Acompanhe a temperatura do CPU em tempo real.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3 class="feature-title">100% Seguro</h3>
+                    <p class="feature-description">Não remove arquivos importantes do sistema. Totalmente seguro.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">📌 Como Funciona</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Baixe o Programa</h3>
+                    <p class="step-description">Clique em "BAIXAR PROGRAMA" e instale no seu PC</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">Pague via PIX</h3>
+                    <p class="step-description">Apenas R$ 9,99 - leia o QR Code com valor incluso</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Envie o Comprovante</h3>
+                    <p class="step-description">Envie no WhatsApp e receba sua licença</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Performance -->
+    <section class="performance">
+        <div class="container">
+            <h2 class="section-title">📊 Antes e Depois</h2>
+            <div class="performance-grid">
+                <div class="performance-card before">
+                    <h3 class="performance-title">Antes do PC Turbo</h3>
+                    <ul class="performance-list">
+                        <li><span class="xmark">❌</span> Inicialização lenta (mais de 2 minutos)</li>
+                        <li><span class="xmark">❌</span> PC travando em jogos</li>
+                        <li><span class="xmark">❌</span> 80% de RAM sempre em uso</li>
+                        <li><span class="xmark">❌</span> 20GB+ de arquivos inúteis</li>
+                    </ul>
+                </div>
+                <div class="performance-card after">
+                    <h3 class="performance-title">Depois do PC Turbo</h3>
+                    <ul class="performance-list">
+                        <li><span class="check">✅</span> Inicialização em 30 segundos</li>
+                        <li><span class="check">✅</span> Jogos rodando lisos</li>
+                        <li><span class="check">✅</span> RAM otimizada (40% livre)</li>
+                        <li><span class="check">✅</span> +15GB de espaço liberado</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">💬 O que nossos clientes dizem</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">"Meu computador estava muito lento para abrir programas e navegar na internet. Depois que usei o PC Turbo Cleaner PRO, ele ficou muito mais rápido. Em poucos minutos o sistema já estava respondendo melhor. Valeu muito a pena pelo preço."</div>
+                    <div class="testimonial-author">- João Silva</div>
+                    <div class="testimonial-rating">★★★★★</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">"Eu tinha muitos arquivos inúteis no computador e nem sabia disso. O PC Turbo Cleaner PRO encontrou tudo e limpou rapidamente. Liberou bastante espaço no meu HD e o PC voltou a funcionar bem melhor."</div>
+                    <div class="testimonial-author">- Pedro Oliveira</div>
+                    <div class="testimonial-rating">★★★★★</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">"Gostei muito da facilidade de uso. Basta clicar e o programa faz toda a limpeza sozinho. Meu computador inicializa mais rápido agora. Pelo valor de R$9,99 é um excelente investimento."</div>
+                    <div class="testimonial-author">- Maria Santos</div>
+                    <div class="testimonial-rating">★★★★★</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq">
+        <div class="container">
+            <h2 class="section-title">❓ Perguntas Frequentes</h2>
+            <div class="faq-grid">
+                <div class="faq-item active">
+                    <div class="faq-question">
+                        Preciso ter conhecimento em informática para usar?
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M7 10l5 5 5-5z"/></svg>
+                    </div>
+                    <div class="faq-answer">
+                        Não. O programa foi feito para ser simples. Basta abrir o PC Turbo Cleaner PRO e clicar em “Iniciar Limpeza Completa” que ele faz todo o processo automaticamente.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        A licença precisa ser paga todo mês?
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M7 10l5 5 5-5z"/></svg>
+                    </div>
+                    <div class="faq-answer">
+                        Não. O pagamento é único de R$9,99 e a licença funciona para 1 computador, sem mensalidade ou renovação.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        O programa é seguro?
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M7 10l5 5 5-5z"/></svg>
+                    </div>
+                    <div class="faq-answer">
+                        Sim, ele apenas remove arquivos temporários e caches que o próprio Windows permite apagar.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Funciona em qualquer Windows?
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M7 10l5 5 5-5z"/></svg>
+                    </div>
+                    <div class="faq-answer">
+                        Sim! Funciona perfeitamente no Windows 7, 8, 10 e 11 (32 e 64 bits).
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-info">
+                <p>🚀 PC Turbo Cleaner PRO - Todos os direitos reservados</p>
+                <p>📞 Contato: (44) 98846-4080 (Daniel Mendes)</p>
+                <p>✉️ Email: suporte@pcturbocleaner.com</p>
+                <p>💳 Chave PIX: 066.351.289-13 (CPF)</p>
+            </div>
+            <div class="footer-social">
+                <a href="https://wa.me/5544988464080" target="_blank">💬 WhatsApp</a>
+                <a href="#" target="_blank">📷 Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/5544988464080" target="_blank" class="whatsapp-float">
+        💬
+    </a>
+
+    <script>
+        // Copiar chave PIX
+        function copyPixKey() {
+            const pixKey = '06635128913';
+            navigator.clipboard.writeText(pixKey).then(() => {
+                alert('✅ Chave PIX copiada: 06635128913');
+            }).catch(() => {
+                alert('Chave PIX: 06635128913');
+            });
+        }
+
+        // Scroll para seção PIX
+        function scrollToPix() {
+            document.getElementById('pix-section').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('click', () => {
+                item.classList.toggle('active');
+            });
+        });
+
+        // Countdown timer
+        function updateCountdown() {
+            const countdownElement = document.querySelector('.countdown span');
+            if (countdownElement) {
+                countdownElement.textContent = '⏰ Últimas unidades por R$ 9,99!';
+            }
+        }
+        
+        updateCountdown();
+
+        // Smooth scroll para seções
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Mensagem de confirmação ao baixar
+        document.querySelector('.btn-download').addEventListener('click', function(e) {
+            if (!confirm('Você será redirecionado para baixar o programa. Após o download, não esqueça de pagar via PIX para ativar sua licença!')) {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>
